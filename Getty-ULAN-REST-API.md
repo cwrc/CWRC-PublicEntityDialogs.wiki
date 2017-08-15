@@ -1,0 +1,2 @@
+queries to http://vocab.getty.edu/sparql
+use the same URI that they use for their HTML interface (i.e., the same one you pointed me at): http://vocab.getty.edu/sparql and just specify RDF in the 'accept' header
