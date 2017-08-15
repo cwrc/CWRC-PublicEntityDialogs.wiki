@@ -1,7 +1,8 @@
-# Scoping document
 
-*** 
-[Back-of-the-napkin person entity forms - v2.pdf](https://github.com/cwrc/CWRC-PublicEntityDialogs/files/1170748/Back-of-the-napkin.person.entity.forms.-.v2.pdf)
+# [Back-of-the-napkin person entity forms](https://github.com/cwrc/CWRC-PublicEntityDialogs/files/1170748/Back-of-the-napkin.person.entity.forms.-.v2.pdf)
+
+
+***
 
 # Entity management for different CWRC-Writer implementations
 
