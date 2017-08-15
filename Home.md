@@ -1,0 +1,99 @@
+# Scoping document
+
+*** 
+[Back-of-the-napkin person entity forms - v2.pdf](https://github.com/cwrc/CWRC-PublicEntityDialogs/files/1170748/Back-of-the-napkin.person.entity.forms.-.v2.pdf)
+
+**1. Is this for both the sandbox version and the islandora version? Are there any other CWRC installations? And are we assuming that someone who installs another CWRC-Writer with some other backend will create their own dialogs? They can use the wikidata/cwrc dialogs, but if they want to add another entity store, then they'll modify the dialog code directly, i.e, create their own entity lookups that follow the API we've define for an entity lookup component?**
+> Entity lookup - both Islandora and sandbox.
+> Entity creation - both Islandora and sandbox (with the "switch" turned to WikiData and the option to turn it back to CWRC disabled)
+> No other CWRC installations for now but the CWRC main installation (CWRC beta) .
+> We are not assuming that someone who installs another CWRC-Writer with some other backend will create their own dialogs. They could use the "out of the box dialogs", with the CWRC-defined lookups and WIKIDATA entity creation option. If they want to customize the dialogs (e.g. adding additional entity lookups, saving their own entities somewhere different from WikiData, etc.), they should be able to do so.
+
+**1.a) Yes, anyone who wants to use the default dialogs can. But, you said: "If they want to customize the dialogs (e.g. adding additional entity lookups, saving their own entities somewhere different from WIkiData, etc.), they should be able to do so." It's the "should be able to do so" part that's unclear. How should they be able to do so?**
+
+> On their end, provided the code of the out-of -the box dialogs is well documented, which I am sure it will be.
+
+**> Still not clear on what you mean by 'on their end'. Would they clone our dialogs repo (i.e., this very Github repo), modify the javascript code, optionally publish to NPM, and then import their newly modified dialogs into the CWRC-Writer (as we do now, e.g., https://github.com/cwrc/CWRC-GitWriter/blob/master/src/js/app.js#L28-29)? I just want to be perfectly clear about this, because I think the early suggestion was that we would build in some more 'configurable' means to register new entity stores.**
+
+**1.b) You also said "No other CWRC installations for now but the CWRC main installation (CWRC beta)". Is this CWRC beta installation another name for the Islandora version, or is it yet another version? Just so we are all clear, could you explicitly list the installations that we are talking about? Even better would be specific IP addresses for the installs. The sandbox, for example, is http://208.75.74.217.** 
+
+> 1b. I meant the installation at beta.cwrc.ca. We also have a number of additional sandboxes which are mirrors of beta at different stages of the beta code, but I don't think we need to have the new entity dialogs backward compatible with any of these mirrors. @jefferya , please correct me if I am wrong and also provide the IP addresses for the installations you think should be compatible with the new (TEI) dialogs.
+> **Again, to be perfectly clear, beta.cwrc.ca, is the Islandora install that Andrew/Jeff are working on upgrading to the new CWRC-Writer? So, the two repositories will use the new dialogs with (at least initially) are beta.cwrc.ca and the sandbox (http://208.75.74.217/)?**
+
+***
+
+**2. We talked about the API for the CWRC entity service (to do lookups and to author new entities) a bit during our last meeting, but I don't know if we ever identified the best documentation for the Entity API? Could someone identify that here in this issue (i.e., provide the URL for the docs)?**
+
+> According to Jeff (email approx. 1 week ago): best bet for documentation: https://github.com/cwrc/cwrc_entities#entities or the CWRC-Dialogs GitHub
+
+
+**2. a) In those docs, it says that the data that should be passed into a create entity call is "XML entity object as per the CWRC schema". Just to tie this off, could you give me the link to that schema (to be sure I've got the right one, and the right version, etc.)?**
+
+> The cwrc entity schema is here: http://cwrc.ca/schemas/entities.rng
+> We want - however - to replace these CWRC entities with TEI entities - so this schema will become obsolete once we transform all the existing CWRC entities into TEI entities and the new dialogs that would create TEI entities will be implemented.
+> I expect to finish drafting the TEI entity templates by the end of this week, after which @SusanBrown and I talked about consulting with some prosopography experts on the resulting templates.
+> To give you an idea about the look and structure of a TEI entity, please refer to the model I created for the TEI person entity: https://github.com/cwrc/CWRC-Schema/blob/master/templates/person_entity_TEI_template.xml
+
+**2. b) And also, the docs define relative paths for the GET, POST, and PUT. Could someone tell me the absolute URI (i.e., the server where the best version of the entity service is running - so I can start hooking up the new dialogs to that service)?**
+
+> Not sure what you mean by absolute URI (i.e., the server where the best version of the entity service is running). We will, I think, end up having multiple entity collections within this collection in beta: http://beta.cwrc.ca/islandora/object/cwrc%3AentityCollection.
+
+**> 2. a-b. both suggest that the entity service will at some point undergo pretty significant changes (to add support for multiple collections and to change the schema), and so perhaps I should hold off until that is ready? If so, should I still continue on with the wikidata portion?**
+
+**2. c) And actually, one more question: the entity docs define the GET (search), POST (create), and also a PUT (update). I assume we aren't handling updates as well with this? Presumably if someone wants to update an entity entry they could do so through the main entity CWRC entity forms (i.e., outside of the CWRC-Writer)?**
+
+> I believe we want to be able to also edit existing entities in the dialogs (this was a feature available at some point in the old dialogs, I think) At the moment, there is no option to edit the entities from the CWRC interface.
+
+**> As I outlined in an email yesterday, has anyone considered building an independent web page for interacting (search, add, edit) with the entity service? That might be a better use of time than building edit into the cwrc-writer.**
+
+**2. d) well, and yet another question: how does authentication work with the entity service? The docs only mention that a 403 might be returned: "In general 403 means an authenticated user attempted some action and was denied. Either the authenticated user does not have a Drupal role that grants him/her permission to perform that action, or XACML denied the action for that user." Is there any more documentation about how to authenticate against the service, but outside of Drupal?**
+
+> I think it's both: the authenticated user's Drupal role should have the permission to perform that action AND the XACML policy of the collection where (s)he wants to create the entity has to give manage privileges to the authenticated user's Drupal role.
+> Have you checked the old dialogs github repository for authentication documentation? If what 's there is not enough, I can dig in and ask Jeff.
+
+**> Yes, there is some documentation in the readme of https://github.com/cwrc/CWRC-Dialogs, but I am admittedly still confused. If Jeff has any more guidance that'd be great, and I'll also ask Andrew. We should get this documentation into the repo for the cwrc entity service itself (https://github.com/cwrc/cwrc_entities) since I think the service is meant to be used independent of the dialogs? But again, it sounds like this service will soon change anyhow (to support multiple collections and to change to a TEI schema) so maybe the documentation can be updated then? Any timeline on when the cwrc entity service will be updated?**
+
+***
+
+**3. Could we list here the various entity sources that should be used for each of the entity types? For people it looks like VIAF, CWRC, and Wikidata? How about the other entity types?**
+> Entity sources (as they shape up as of now; @SusanBrown , please add if I missed anything. DBpedia was discussed with the research board, but I am not sure if it's still in the cards, as I suspect WIkidata encompases it):
+> Person: CWRC, VIAF, WikiData, DBpedia
+> Organization: CWRC, VIAF, WikiData, DBpedia
+> Place: CWRC, GeoNames, WikiData, DBpedia, Google GeoCode
+
+***
+
+**4. What are the boxed X's beside the names in the entity lookup dialog in your sketch?**
+> Project logos, which should populate based on the entity collection the entity is stored in (In the example included in the sketch, it could be the CWRC logo, the Orlando Logo or the Reed logo)
+>CWRC: http://cwrc.ca/logos/CWRC_logos_2016_versions/CWRCLogo-Vert-FullColour.png
+>Orlando: see attached![](https://user-images.githubusercontent.com/6600070/28692459-daa33b6c-72dd-11e7-9bf7-416a4350d915.png)
+>REED: http://reed.utoronto.ca/ (Susan will get the logo file from them; will update you when we have it)
+
+***
+
+**5. The top right corner of the first page of your sketch has a radio button (or similar) to switch between CWRC and Wikidata, with text: 'Where to create. Both options should be available to project members only', but the next page of your sketch has a box that reads 'You have selected a project you don't have access to. Please select another one.', which kind of suggests that someone who wasn't a project member was shown an option that they shouldn't have been shown?**
+
+> Page 2 is a result of selecting the "wrong" project in the responsibility dropdown (at the bottom of the form. The "switch" at the top would be available to CWRC members that are also members of at least one CWRC affiliated research project (only people who meet this double condition could create new CWRC entities, though they may choose to create a new entity in WIkidata - hence the availability of the "switch").
+> Some projects within CWRC will have separate entity collections (i.e.that they prefer to curate separately from the pool of CWRC entities).
+> In the backend of the CWRC entity system (i.e. Islandora), we will setup separate entity collections for these projects and give editing permissions for those collections only to users who are member of those projects (e.g. only an Orlando member should be able to create an entity in the Orlando person entity collection), while members of any CWRC-affiliated projects could save a new entity to the CWRC entity collections. See the If...else rules outlined on page 1 .
+> On page one, the user (a CWRC member and the member of a CWRC-affiliated project, since she has the option to save either to the CWRC entity management system or to Wikidata), selects REED in the responsibility project dropdown, which would prompt the system to save the entity in the REED entity collection, but only if the user has editing privileges for that collection (i.e. is a member of that project).
+> If she doesn't, if she's a member of CEWW for example, but not of REED, she should be getting the feedback outlined on page 2. (In this particular case, she should be able to save to the CWRC entity collection only)
+
+**5. a) Is there a URI from which I can get the list of projects, to show in the dropdown (rather than hard-coding the project names into the form)? Or will there be such a URI? If it is yet to come, when will it be available?**
+
+> There is no such list at this point. Since we are not going to list all the CWRC projects, but only the ones that will have curated entity collections (REED, Orlando and CWRC), I think it makes more sense to have them hardcoded into the dialogs. If you remember the dialog mockups I shared with you this week, the selection of a project name would dictate the collection in which the entity would be saved.
+
+**5. b) Deciding who is authorized to access which collections will I guess be handled somehow in Fedora? I think my question here is probably the same as the one I asked just above in 2d, i.e., how does authentication/authorization work with the CWRC entity service when the service is used outside of Islandora (Drupal), i.e, is used simply as a REST service? Or is there documentation about how something like the CWRC-Writer, which is embedded in the Drupal page, can make authenticated XMLHttpRequests to the server?**
+
+
+***
+
+**6. How do we know whether someone who is using the sandbox belongs to a given project or not (and so whether we should show things specific to that project)? The authentication for the sandbox only authenticates with GitHub. I suppose we could have GitHub projects for each editing project, and check against the Github project membership?**
+> The question is moot, I think, since this functionality (creating/editing entities within the CWRC entity management system) would only be available within the CWRC integrated CWRC-Writer .
+> The GitHub sandbox would have lookups to all the sources listed at #3 above but the entity creation form for the sandbox would only have the Wikidata option available. Last but not least, external partners installing CWRC-Writer on their platforms will make their own decisions about how to adapt the dialogs to support saving to their entity management systems.
+
+**Is this definitely the case that "The question is moot, I think, since this functionality (creating/editing entities within the CWRC entity management system) would only be available within the CWRC integrated CWRC-Writer."?**
+**Couldn't there feasibly be a CWRC-affiliated project that stores it's files in GitHub, and so they use the sandbox, but they still want to use the CWRC entity system? Or is that getting too complicated?**
+
+> I don't believe there would ever be a case where we would want sandbox users to be able to manage the CWRC entities, given the fact that the management of the CWRC entities has been restricted by a CWRC research board ruling to CWRC members who are also affiliated with at least one CWRC research project.
+
