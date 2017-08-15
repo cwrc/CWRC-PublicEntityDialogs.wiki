@@ -172,7 +172,7 @@ Agreed that it will be fall. And we may want to speed things up by pulling you i
 
 Entity sources:
 For now (new ones bolded; listed in order of priority)
-Person: CWRC, VIAF, ****Getty ULAN**** (http://www.getty.edu/research/tools/vocabularies/ulan/), DBpedia, WikiData
+Person: CWRC, VIAF, ****[Getty ULAN](https://github.com/cwrc/CWRC-PublicEntityDialogs/wiki/Getty-ULAN-REST-API)**** (http://www.getty.edu/research/tools/vocabularies/ulan/), DBpedia, WikiData
 Organization: CWRC, VIAF, DBpedia, WikiData,
 Place: CWRC, GeoNames, Google GeoCode, DBpedia, WikiData,
 
