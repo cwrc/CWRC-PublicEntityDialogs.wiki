@@ -4,6 +4,50 @@
 
 ***
 
+What are the objectives of the entity form? 
+
+* Entity lookup (to include lookups to additional external sources and the soon-to-be implemented TEI entities)
+* Entity creation/modification forms (to allow CWRC users to create/edit TEI entities)
+
+What are the problems is the entity form trying to solve? And why is the current one not good enough? 
+
+Current entity lookup dialogs:
+* has fewer lookup sources than it is desired (see wiki - Entity sources)
+* are not easily configurable by people who install CWRC_Writer in another environment and want to use the entity lookups but with additional/fewer/different sources)
+
+Current entity creation/modification forms
+* are CWRC schema tied
+* can't be configured to have required fields without modifying the schema (e.g. can't make the standard name field required in the form without customizing the TEI to make the type attribute required on the name tag)
+
+ 
+
+What is the list features envisioned? 
+* List of projects is a way of solving the connundrum of having Orlando and likely REED maintain separate entity collections.
+
+## Specific questions:
+
+ * what will the dialogs connect to?
+    * entity creation/modification dialogs will connect to the entity collections within CWRC; these dialogs are relevant to CWRC users only, since CWRC-Writer external users will not be able to save to the CWRC environment. 
+
+  * what are the expectations of interface they will incorporated into
+    * CWRC Writer AND Islandora 
+
+  * what are the expections on the back-end storage
+    * the dialogs will create raw XML (TEI valid) that would get saved into a Fedora datastream 
+
+  * what are the expectations on the back-end search
+    * That the TEI tags/attributes included will be indexed by SOLR (we need to define the fields and pass them to be able to add them to the search interface, e.g autocomplete for the entity lookups in the MODS forms and the CWRC-Writer dialog lookups)
+
+  * what are the sources of material and exceptions on the different data interachange formats for the different data sources (how to add new ones)
+    * see below - [Entity Sources](https://github.com/cwrc/CWRC-PublicEntityDialogs/wiki/Scoping-Document#entity-sources)
+    * in terms of EAP (entity aggregation page) - handle as VIAF
+
+
+  * when will CWRc auth be required? 
+    * for entity creation/modification - all authentication will be handled from within CWRC
+    * for entity lookups - if accessed by external partners - treated as anonymous users - will only see public entities
+
+
 # Entity management for different CWRC-Writer implementations
 
 **Is this for both the sandbox version and the islandora version? Are there any other CWRC installations? And are we assuming that someone who installs another CWRC-Writer with some other backend will create their own dialogs? They can use the wikidata/cwrc dialogs, but if they want to add another entity store, then they'll modify the dialog code directly, i.e, create their own entity lookups that follow the API we've define for an entity lookup component?**
