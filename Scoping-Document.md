@@ -4,6 +4,8 @@
 
 ***
 
+# General background
+
 What are the objectives of the entity form? 
 
 * Entity lookup (to include lookups to additional external sources and the soon-to-be implemented TEI entities)
@@ -19,7 +21,6 @@ Current entity creation/modification forms
 * are CWRC schema tied
 * can't be configured to have required fields without modifying the schema (e.g. can't make the standard name field required in the form without customizing the TEI to make the type attribute required on the name tag)
 
- 
 
 What is the list features envisioned? 
 * List of projects is a way of solving the connundrum of having Orlando and likely REED maintain separate entity collections.
@@ -42,11 +43,12 @@ What is the list features envisioned?
     * see below - [Entity Sources](https://github.com/cwrc/CWRC-PublicEntityDialogs/wiki/Scoping-Document#entity-sources)
     * in terms of EAP (entity aggregation page) - handle as VIAF
 
-
   * when will CWRc auth be required? 
     * for entity creation/modification - all authentication will be handled from within CWRC
     * for entity lookups - if accessed by external partners - treated as anonymous users - will only see public entities
 
+
+***
 
 # Entity management for different CWRC-Writer implementations
 
