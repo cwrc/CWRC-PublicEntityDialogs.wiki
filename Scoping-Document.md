@@ -113,6 +113,10 @@ Again, to be perfectly clear, beta.cwrc.ca, is the Islandora install that Andrew
 
 _Confirmed, seeing if @jefferya has anything to add._
 
+****Jeff:****
+
+* production yes. First starting with dev/test servers (e.g., Andrew has a local vagrant of Islandora with the CWRC-Writer and integration modules. All the dev and test boxes should be updated with the test TEI entities including the multisites - need to liaise with modernistcommons. 
+
 ***
 
 # CWRC entity service API
@@ -146,6 +150,13 @@ And also, the docs define relative paths for the GET, POST, and PUT. Could someo
 
 > Not sure what you mean by absolute URI (i.e., the server where the best version of the entity service is running). We will, I think, end up having multiple entity collections within this collection in beta: http://beta.cwrc.ca/islandora/object/cwrc%3AentityCollection.
 
+****Jeff:****
+
+* URL of the entity endpoint should be part of the conf option passed to the dialog (so it will work on test servers)
+Examples:
+  * //{SERVER_NAME}/islandora/cwrc_entities/v1/person/{PID}
+  * //beta.cwrc.ca/islandora/cwrc_entities/v1/person/{PID}
+
 ## Changes to the back end
 
 ****James:****
@@ -166,6 +177,10 @@ _I am nervous about delaying for reasons of relative priority._
 _Hopefully once we get the schema in place we can move forward to some extent._
 
 _When @jefferya is back we should see whether the multi-collection thing will complicate things much. I would hope not, in which case we might give it priority so that this work can go forward. It's essential to Orlando migration too._
+
+****Jeff:****
+* first step I see is identifying all the changes required to the back-end; not just the entity dialogs (schema and project) but also things related to editable templates and what's needed for the integrating images into CWRC-Writer for side-by-side usage (if that's the write word). Also, the NPM CWRC-Writer version. Some of these features may require substantial changes and it might be easier to start from scratch rather try to understand the cwrc/islandora_cwrc_writer and cwrc/islandora_cwrc_document modules.
+* multi-collection: there is a note below
 
 ## Entity modifications
 
@@ -194,6 +209,10 @@ It has to be easier to create an independent page to add/edit entities to cwrc t
 
 _I believe that the "Modify" button for editing entities always took one to a separate page. OK to continue with that._
 
+****Jeff:****
+
+"Modify" allowed editing within the Dialogs. HTTP POST is both create and edit. HTTP was never used. 
+
 
 ## CWRC Authentication for the entity service
 
@@ -221,6 +240,19 @@ ok, we should split the cwrc entity portion off from this issue then into it's o
 ****Susan:****
 
 _Agreed that it will be fall. And we may want to speed things up by pulling you into working on it more directly._
+
+****Jeff:****
+
+@James, can you clarify your question in this section? What parts are confusing? Are there specific call that are confusing?
+
+* The entity REST api is completely independent of the dialogs. 
+* 403 message depends on the setup of the Drupal permissions
+* All documentation related to entities in https://github.com/cwrc/CWRC-Dialogs should be considered obsolete and useless (it only causes confusion).  
+
+* Authentication: using the general authentication service within Drupal that is not specific to any one module - does this help answer your question James?: 
+  * within the CWRC repo domain (i.e., with Drupal) the dialogs will not need authentication as Drupal adds the session information to the call
+  * my understanding, the dialog will not be used with authentication outside CWRC (i.e., public objects will be visible but no editing. If this is wrong, notes here [private link](https://docs.google.com/document/d/1NBvM91g7XhUpens7e6UocaasZcaMhyt9ksYxRlb6ZWI/edit#heading=h.cixsnft4pbfa)
+
 
 ***
 
@@ -251,6 +283,9 @@ _We will almost certainly want to add others down the line as possibilities (see
 >Orlando: see attached![](https://user-images.githubusercontent.com/6600070/28692459-daa33b6c-72dd-11e7-9bf7-416a4350d915.png)
 >REED: http://reed.utoronto.ca/ (Susan will get the logo file from them; will update you when we have it)
 
+****Jeff****
+* perhaps consider a lower res image to improve initial load time? 
+
 ***
 
 # Form mockups clarifications:
@@ -280,6 +315,14 @@ Deciding who is authorized to access which collections will I guess be handled s
 ****Susan:****
 
 _Confirmed_
+
+****Jeff:****
+
+* Projects: I'm against hard-coding the projects in the dialogs. My feeling this should be a JSON formatted config file passed to the dialogs by the Drupal instantiation (and either hard-coded in the Drupal module or user editable via the Drupal admin page for the Drupal module if any chance the list may change). The ideal in my opinion, keep the CWRC dependencies close to the CWRC repo.
+* Authentication: 
+  * within the CWRC repo domain (i.e., with Drupal) the dialogs will not need authentication as Drupal adds the session information to the call
+  * my understanding, the dialog will not be used with authentication outside CWRC (i.e., public objects will be visible but no editing. If this is wrong, notes here [private link](https://docs.google.com/document/d/1NBvM91g7XhUpens7e6UocaasZcaMhyt9ksYxRlb6ZWI/edit#heading=h.cixsnft4pbfa)
+
 
 ***
 
