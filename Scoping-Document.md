@@ -107,7 +107,7 @@ And also, the docs define relative paths for the GET, POST, and PUT. Could someo
 Both suggest that the entity service will at some point undergo pretty significant changes (to add support for multiple collections and to change the schema), and so perhaps I should hold off until that is ready? If so, should I still continue on with the wikidata portion?
 
 ****Mihaela:****
-The backend (i.e. Islandora) changes to the entity management system are in Jeff's work queue and in the work queue of the yet-to-hire Drupal developer. Jeff has a few other priorities ahead of it (triplestore swap, Compute Canada cloud migration, etc.), so it would be useful if you could work on the wikidata dialogs independently. Do you think this would be an effective way to go?
+> The backend (i.e. Islandora) changes to the entity management system are in Jeff's work queue and in the work queue of the yet-to-hire Drupal developer. Jeff has a few other priorities ahead of it (triplestore swap, Compute Canada cloud migration, etc.), so it would be useful if you could work on the wikidata dialogs independently. Do you think this would be an effective way to go?
 
 ****James:****
 
