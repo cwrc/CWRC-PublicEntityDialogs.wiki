@@ -9,6 +9,10 @@
 What are the objectives of the entity form? 
 
 * Entity lookup (to include lookups to additional external sources and the soon-to-be implemented TEI entities)
+  * person (TEI)
+  * organization (TEI) 
+  * place (TEI)
+  * title (MODS as of 2017-08-21)
 * Entity creation/modification forms (to allow CWRC users to create/edit TEI entities)
 
 What are the problems is the entity form trying to solve? And why is the current one not good enough? 
