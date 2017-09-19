@@ -19,6 +19,7 @@
 
 * first 20 returned results for each entity lookup source
 * have all the entity lookup sources collapsed by default
+* automatically expand sources with hits when the user is filling in the search term
 * have CWRC at the top of the sources
 * allow users to have multiple sources expanded at the same time
 * include scrolling in each individual list
