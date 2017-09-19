@@ -34,7 +34,7 @@ The entity creation form window opens smaller and on top of the current window s
 
 7. User saves entity.
 
-8. **Pop-up** (optional - see #)
+8. **Pop-up** (optional - see #4)
 
 > Entity saved. Return to the entity search to locate it.
 
