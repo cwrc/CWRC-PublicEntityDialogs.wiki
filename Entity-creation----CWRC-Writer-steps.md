@@ -28,7 +28,7 @@ The CWRC-Writer does not need to deal with authentication when opening the entit
 
 The entity creation form window opens smaller and on top of the current window so that it looks like a popup.
 
-![screen shot 2017-08-31 at 8 28 22 am](https://user-images.githubusercontent.com/6600070/29928500-6ad328ba-8e26-11e7-8dbe-ecdfacd8d966.png)
+![pop-up window example](https://user-images.githubusercontent.com/6600070/41424027-217489f4-6fba-11e8-8095-c14172f907fe.png)
 
 6. User fills in the form.
 
